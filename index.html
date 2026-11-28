@@ -117,7 +117,7 @@ function csv(){const c=v=>'"'+String(v).replace(/"/g,'""')+'"',rows=[['№','А�
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='route.csv';a.click()}
 const persist=s=>{saved=s;localStorage.setItem('routes',JSON.stringify(s));render()};
 /* События */
-$('find').onclick=doSearch;$('q').onkeydown=e=>e.key==='Enter'&&doSearch();
+$('find').onclick=doSearch;$('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
 $('hits').onclick=e=>{const li=e.target.closest('li');if(!li)return;const h=$('hits').r[li.dataset.h];add(+h.lat,+h.lon,h.display_name);map.setView([+h.lat,+h.lon],16);$('hits').hidden=true;$('q').value=''};
 $('modes').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;info=null;rl.clearLayers();render()}};
 $('build').onclick=()=>go(pts);$('opt').onclick=opt;
